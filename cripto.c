@@ -33,7 +33,7 @@ void ChangeString(char * argv, int shift){
   }
 }
 
-void helpMenu(){
+void HelpMenu(){
   printf("Usage: cripto -[OPTION]... arguments\n");
   printf("-c: change vogals 1 letter up\n");
   printf("-C: change vogals 1 letter down (overrides -c)\n");
@@ -51,7 +51,7 @@ int main(int argc, char *argv[]){
       for(int j = 1; argv[i][j] != '\0'; j++){
         switch(argv[i][j]){
           case 'h':
-            helpMenu();
+            HelpMenu();
             break;
           case 'c':
             shift = 1;
@@ -63,7 +63,7 @@ int main(int argc, char *argv[]){
             change = false;
             break;
          default:
-            helpMenu();
+            HelpMenu();
             return 1;
         }
       }
@@ -107,4 +107,3 @@ int main(int argc, char *argv[]){
     free(rightHalf);
   }
   return 0;
-}
